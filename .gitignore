@@ -64,6 +64,9 @@ db.sqlite3-journal
 # Project-specific logs
 logs/
 
+# Generated weekly matchup forecast output (regenerate with weekly_forecast.py)
+weekly_forecast.md
+
 # Flask stuff:
 instance/
 .webassets-cache

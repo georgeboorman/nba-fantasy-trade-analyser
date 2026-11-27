@@ -1,0 +1,32 @@
+# Config for weekly_forecast.py
+#
+# Each team is a single dict of {player name: games-this-week override}.
+# Leave the value blank/null to auto-detect from the schedule and current
+# injury report. Set it to a number to override - e.g. a player listed as
+# "Out" you expect back partway through the week, or someone Day-To-Day
+# you only trust for 1 of their team's games.
+
+my_team:
+  Giannis Antetokounmpo:
+  Franz Wagner:
+  Austin Reaves:
+  Julius Randle:
+  Stephen Curry:
+  Kyshawn George:
+  Kevin Durant:
+  Ace Bailey:
+  Darius Garland:
+  Jakob Poeltl:
+  Immanuel Quickley:
+  Norman Powell:
+  Jarrett Allen:
+  Paul Reed:
+  Tari Eason:
+
+# Set this each week to whoever you're playing
+opponent_team: {}
+
+# Optional overrides (YYYY-MM-DD). Leave null to auto-detect the current
+# Monday-Sunday NBA week.
+week_start: null
+week_end: null

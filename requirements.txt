@@ -10,3 +10,4 @@ ipykernel
 lxml
 streamlit
 nba_api
+pyyaml
