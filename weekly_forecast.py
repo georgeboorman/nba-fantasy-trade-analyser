@@ -17,6 +17,7 @@ Usage:
 
 import argparse
 import os
+import unicodedata
 from datetime import date, datetime, timedelta
 
 import numpy as np
@@ -68,6 +69,22 @@ def load_player_data():
     if not os.path.exists(CURRENT_SEASON_CSV):
         raise FileNotFoundError(f"{CURRENT_SEASON_CSV} not found. Run refresh_data.py first.")
     return pd.read_csv(CURRENT_SEASON_CSV)
+
+
+def normalize_name(name):
+    """Strip accents/diacritics and casing so e.g. 'Nikola Jokic' matches 'Nikola Jokić'."""
+    return unicodedata.normalize('NFKD', name).encode('ascii', 'ignore').decode('ascii').strip().lower()
+
+
+def resolve_player_name(name, df_data):
+    """Find the exact CSV 'Player' value for a (possibly accent-less) config name, or None."""
+    if (df_data['Player'] == name).any():
+        return name
+    normalized = normalize_name(name)
+    matches = df_data['Player'][df_data['Player'].apply(normalize_name) == normalized]
+    if len(matches) == 1:
+        return matches.iloc[0]
+    return None
 
 
 def load_schedule():
@@ -143,18 +160,22 @@ def build_player_week_table(team, df_data, team_games, injury_report):
     """team is {player_name: games_this_week_override_or_None}."""
     rows = []
     for player, override in team.items():
-        prow = df_data[df_data['Player'] == player]
-        if len(prow) == 0:
+        canonical_name = resolve_player_name(player, df_data)
+        if canonical_name is None:
             print(f"Warning: '{player}' not found in {CURRENT_SEASON_CSV} - skipping.")
             continue
+        if canonical_name != player:
+            print(f"Note: matched '{player}' in config to '{canonical_name}' in the data.")
+
+        prow = df_data[df_data['Player'] == canonical_name]
         team_tricode = prow.iloc[0]['Team']
         auto_games = int(team_games.get(team_tricode, 0))
-        status = injury_report.get(player, 'Healthy')
+        status = injury_report.get(canonical_name, 'Healthy')
         games_this_week = 0 if status in OUT_STATUSES else auto_games
         if override is not None:
             games_this_week = int(override)
         rows.append({
-            'Player': player,
+            'Player': canonical_name,
             'Team': team_tricode,
             'Status': status,
             'Team Games': auto_games,

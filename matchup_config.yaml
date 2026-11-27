@@ -9,22 +9,23 @@
 my_team:
   Giannis Antetokounmpo:
   Franz Wagner:
-  Austin Reaves:
-  Julius Randle:
-  Stephen Curry:
+  Austin Reaves: 
+  Stephen Curry: 
   Kyshawn George:
   Kevin Durant:
   Ace Bailey:
   Darius Garland:
   Jakob Poeltl:
   Immanuel Quickley:
-  Norman Powell:
+  Norman Powell: 
   Jarrett Allen:
-  Paul Reed:
-  Tari Eason:
+  Trae Young:
+  Kel'el Ware:
 
 # Set this each week to whoever you're playing
-opponent_team: {}
+opponent_team: {
+  'Nikola Jokic': null
+}
 
 # Optional overrides (YYYY-MM-DD). Leave null to auto-detect the current
 # Monday-Sunday NBA week.
